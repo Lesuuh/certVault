@@ -38,85 +38,396 @@ export default function LoginPage() {
     router.replace("/dashboard");
   };
 
-  const inputClass =
-    "w-full rounded-xl bg-slate-100/80 px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-2 focus:ring-blue-500/50";
-
   return (
-    <main className="relative min-h-screen bg-slate-50">
+    <main
+      className="win2k-desktop"
+      style={{
+        minHeight: "100vh",
+        background: "#008080",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        fontFamily: '"Tahoma", "MS Sans Serif", Arial, sans-serif',
+        fontSize: "11px",
+      }}
+    >
+      {/* Dialog window */}
       <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_80%_0%,rgba(37,99,235,0.08),transparent)]"
-      />
-      <div className="relative mx-auto flex min-h-screen max-w-6xl flex-col justify-center px-6 py-16 lg:flex-row lg:items-center lg:gap-16">
-        <div className="mb-12 max-w-md lg:mb-0 lg:flex-1">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-            {brand.company.legalName}
-          </p>
-          <p className="mt-2 text-sm font-medium text-blue-600">
-            {brand.product.name}{" "}
-            <span className="font-normal text-slate-500">· internal</span>
-          </p>
-          <h1 className="mt-4 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
-            Staff sign in
-          </h1>
-          <p className="mt-2 text-sm text-slate-500">{brand.company.division}</p>
-          <p className="mt-4 text-slate-600 leading-relaxed">
-            Authorized employees only. Demo accounts are for development; swap in Firebase Auth when
-            you connect production identity.
-          </p>
+        style={{
+          width: "420px",
+          background: "#d4d0c8",
+          border: "2px solid",
+          borderColor: "#ffffff #808080 #808080 #ffffff",
+          boxShadow: "2px 2px 8px rgba(0,0,0,0.5)",
+        }}
+      >
+        {/* Title bar */}
+        <div
+          style={{
+            background: "linear-gradient(to right, #0a246a, #a6b8e8)",
+            padding: "3px 4px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            userSelect: "none",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+            {/* Tiny key icon */}
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="6" cy="6" r="3.5" stroke="#FFD700" strokeWidth="1.5" fill="none"/>
+              <line x1="8.5" y1="8.5" x2="13" y2="13" stroke="#FFD700" strokeWidth="1.5" strokeLinecap="round"/>
+              <line x1="11" y1="12" x2="11" y2="14" stroke="#FFD700" strokeWidth="1.5" strokeLinecap="round"/>
+              <line x1="13" y1="12" x2="13" y2="14" stroke="#FFD700" strokeWidth="1.5" strokeLinecap="round"/>
+            </svg>
+            <span style={{ color: "#ffffff", fontWeight: "bold", fontSize: "11px", fontFamily: "Tahoma, Arial, sans-serif" }}>
+              {brand.product.name} — Staff Sign In
+            </span>
+          </div>
+          {/* Window control buttons */}
+          <div style={{ display: "flex", gap: "2px" }}>
+            {["_", "□", "✕"].map((char, i) => (
+              <button
+                key={i}
+                aria-hidden
+                style={{
+                  width: "16px",
+                  height: "14px",
+                  background: "#d4d0c8",
+                  border: "1px solid",
+                  borderColor: "#ffffff #808080 #808080 #ffffff",
+                  fontSize: "9px",
+                  lineHeight: 1,
+                  cursor: "default",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  color: "#000000",
+                  fontFamily: "Marlett, Wingdings, Arial",
+                  padding: 0,
+                }}
+              >
+                {char}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="w-full max-w-md lg:flex-1">
-          <div className="rounded-2xl bg-white p-8 shadow-xl shadow-slate-900/5 ring-1 ring-slate-200/60">
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <label className="block">
-                <span className="mb-1.5 block text-sm font-medium text-slate-700">Email</span>
+        {/* Menu bar */}
+        <div
+          style={{
+            background: "#d4d0c8",
+            borderBottom: "1px solid #808080",
+            padding: "2px 4px",
+            display: "flex",
+            gap: "2px",
+          }}
+        >
+          {["&File", "&Help"].map((item) => (
+            <button
+              key={item}
+              aria-hidden
+              style={{
+                background: "transparent",
+                border: "none",
+                padding: "2px 6px",
+                fontSize: "11px",
+                fontFamily: "Tahoma, Arial, sans-serif",
+                cursor: "default",
+                color: "#000000",
+              }}
+            >
+              {item.replace("&", "")}
+            </button>
+          ))}
+        </div>
+
+        {/* Content area */}
+        <div style={{ padding: "16px" }}>
+          {/* Banner / info area */}
+          <div
+            style={{
+              border: "1px solid",
+              borderColor: "#808080 #ffffff #ffffff #808080",
+              background: "#ffffff",
+              padding: "10px 12px",
+              marginBottom: "12px",
+              display: "flex",
+              gap: "12px",
+              alignItems: "flex-start",
+            }}
+          >
+            {/* Shield icon */}
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" style={{flexShrink: 0, marginTop: "2px"}}>
+              <path d="M16 2L4 7v9c0 7 5.4 13.5 12 15 6.6-1.5 12-8 12-15V7L16 2z" fill="#0a246a" stroke="#000080" strokeWidth="1"/>
+              <path d="M16 6L7 10v6c0 5 3.8 9.5 9 10.7C21.2 25.5 25 21 25 16v-6L16 6z" fill="#ffffff"/>
+              <text x="16" y="20" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#0a246a" fontFamily="Tahoma">CV</text>
+            </svg>
+            <div>
+              <p style={{ fontWeight: "bold", fontSize: "11px", color: "#000080", marginBottom: "2px" }}>
+                {brand.company.legalName}
+              </p>
+              <p style={{ color: "#000000", fontSize: "11px", marginBottom: "2px" }}>
+                {brand.product.name} &middot; Internal Access Portal
+              </p>
+              <p style={{ color: "#666666", fontSize: "10px" }}>
+                {brand.company.division}
+              </p>
+            </div>
+          </div>
+
+          {/* Separator */}
+          <div
+            style={{
+              height: "2px",
+              background: "linear-gradient(to right, #808080, #d4d0c8)",
+              marginBottom: "12px",
+              borderTop: "1px solid #ffffff",
+            }}
+          />
+
+          {/* Form panel */}
+          <div
+            style={{
+              border: "1px solid",
+              borderColor: "#808080 #ffffff #ffffff #808080",
+              background: "#d4d0c8",
+              padding: "10px 12px",
+              marginBottom: "10px",
+            }}
+          >
+            <p
+              style={{
+                fontSize: "11px",
+                color: "#000000",
+                marginBottom: "10px",
+                fontFamily: "Tahoma, Arial, sans-serif",
+              }}
+            >
+              Authorized employees only. Enter your credentials below.
+            </p>
+
+            <form onSubmit={handleSubmit}>
+              {/* Email field */}
+              <div style={{ marginBottom: "8px" }}>
+                <label
+                  htmlFor="win2k-email"
+                  style={{
+                    display: "block",
+                    fontSize: "11px",
+                    marginBottom: "2px",
+                    fontFamily: "Tahoma, Arial, sans-serif",
+                    color: "#000000",
+                  }}
+                >
+                  &amp;Email address:
+                </label>
                 <input
+                  id="win2k-email"
                   required
                   type="email"
                   name="email"
                   autoComplete="email"
                   placeholder="you@organization.gov"
-                  className={inputClass}
+                  style={{
+                    width: "100%",
+                    padding: "2px 4px",
+                    border: "2px solid",
+                    borderColor: "#808080 #ffffff #ffffff #808080",
+                    background: "#ffffff",
+                    fontFamily: "Tahoma, Arial, sans-serif",
+                    fontSize: "11px",
+                    outline: "none",
+                    boxSizing: "border-box",
+                    color: "#000000",
+                  }}
                 />
-              </label>
+              </div>
 
-              <label className="block">
-                <span className="mb-1.5 block text-sm font-medium text-slate-700">Password</span>
+              {/* Password field */}
+              <div style={{ marginBottom: "10px" }}>
+                <label
+                  htmlFor="win2k-password"
+                  style={{
+                    display: "block",
+                    fontSize: "11px",
+                    marginBottom: "2px",
+                    fontFamily: "Tahoma, Arial, sans-serif",
+                    color: "#000000",
+                  }}
+                >
+                  &amp;Password:
+                </label>
                 <input
+                  id="win2k-password"
                   required
                   type="password"
                   name="password"
                   autoComplete="current-password"
-                  className={inputClass}
+                  style={{
+                    width: "100%",
+                    padding: "2px 4px",
+                    border: "2px solid",
+                    borderColor: "#808080 #ffffff #ffffff #808080",
+                    background: "#ffffff",
+                    fontFamily: "Tahoma, Arial, sans-serif",
+                    fontSize: "11px",
+                    outline: "none",
+                    boxSizing: "border-box",
+                    color: "#000000",
+                  }}
                 />
-              </label>
+              </div>
 
+              {/* Error box */}
               {error ? (
-                <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>
+                <div
+                  style={{
+                    background: "#ffffe1",
+                    border: "1px solid #808080",
+                    padding: "4px 8px",
+                    marginBottom: "8px",
+                    fontSize: "11px",
+                    color: "#cc0000",
+                    display: "flex",
+                    gap: "6px",
+                    alignItems: "flex-start",
+                  }}
+                >
+                  <span style={{ fontWeight: "bold", flexShrink: 0 }}>!</span>
+                  {error}
+                </div>
               ) : null}
 
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full rounded-xl bg-blue-600 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700 disabled:opacity-60"
+              {/* Buttons row */}
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "flex-end",
+                  gap: "6px",
+                  marginTop: "4px",
+                }}
               >
-                {loading ? "Signing in…" : "Continue"}
-              </button>
+                <button
+                  type="submit"
+                  disabled={loading}
+                  style={{
+                    minWidth: "75px",
+                    padding: "3px 10px",
+                    background: "#d4d0c8",
+                    border: "2px solid",
+                    borderColor: "#ffffff #808080 #808080 #ffffff",
+                    fontFamily: "Tahoma, Arial, sans-serif",
+                    fontSize: "11px",
+                    cursor: loading ? "wait" : "default",
+                    color: "#000000",
+                    outline: "none",
+                  }}
+                >
+                  {loading ? "Please wait..." : "OK"}
+                </button>
+                <Link
+                  href="/"
+                  style={{
+                    minWidth: "75px",
+                    padding: "3px 10px",
+                    background: "#d4d0c8",
+                    border: "2px solid",
+                    borderColor: "#ffffff #808080 #808080 #ffffff",
+                    fontFamily: "Tahoma, Arial, sans-serif",
+                    fontSize: "11px",
+                    cursor: "default",
+                    color: "#000000",
+                    textDecoration: "none",
+                    display: "inline-block",
+                    textAlign: "center",
+                    boxSizing: "border-box",
+                  }}
+                >
+                  Cancel
+                </Link>
+              </div>
             </form>
+          </div>
 
-            <div className="mt-6 rounded-xl bg-slate-50 px-4 py-3 text-xs text-slate-500">
-              <p className="font-medium text-slate-600">Demo accounts</p>
-              <p className="mt-1 font-mono">admin@example.com · admin123</p>
-              <p className="mt-0.5 font-mono">staff@example.com · staff123</p>
-            </div>
-
-            <Link
-              href="/"
-              className="mt-6 inline-block text-sm font-medium text-blue-600 hover:text-blue-700"
+          {/* Demo accounts hint */}
+          <div
+            style={{
+              border: "1px solid",
+              borderColor: "#808080 #ffffff #ffffff #808080",
+              background: "#ffffff",
+              padding: "6px 10px",
+            }}
+          >
+            <p
+              style={{
+                fontSize: "11px",
+                fontWeight: "bold",
+                color: "#000080",
+                marginBottom: "3px",
+                fontFamily: "Tahoma, Arial, sans-serif",
+              }}
             >
-              ← Back to home
-            </Link>
+              Demo Accounts
+            </p>
+            <p
+              style={{
+                fontSize: "11px",
+                fontFamily: '"Courier New", Courier, monospace',
+                color: "#000000",
+                marginBottom: "1px",
+              }}
+            >
+              admin@example.com &nbsp;&bull;&nbsp; admin123
+            </p>
+            <p
+              style={{
+                fontSize: "11px",
+                fontFamily: '"Courier New", Courier, monospace',
+                color: "#000000",
+              }}
+            >
+              staff@example.com &nbsp;&bull;&nbsp; staff123
+            </p>
+          </div>
+        </div>
+
+        {/* Status bar */}
+        <div
+          style={{
+            background: "#d4d0c8",
+            borderTop: "1px solid #808080",
+            padding: "2px 6px",
+            display: "flex",
+            gap: "4px",
+            alignItems: "center",
+          }}
+        >
+          <div
+            style={{
+              flex: 1,
+              border: "1px solid",
+              borderColor: "#808080 #ffffff #ffffff #808080",
+              padding: "1px 4px",
+              fontSize: "10px",
+              fontFamily: "Tahoma, Arial, sans-serif",
+              color: "#000000",
+            }}
+          >
+            {loading ? "Authenticating..." : "Ready"}
+          </div>
+          <div
+            style={{
+              border: "1px solid",
+              borderColor: "#808080 #ffffff #ffffff #808080",
+              padding: "1px 4px",
+              fontSize: "10px",
+              fontFamily: "Tahoma, Arial, sans-serif",
+              color: "#000000",
+              whiteSpace: "nowrap",
+            }}
+          >
+            Secure
           </div>
         </div>
       </div>
